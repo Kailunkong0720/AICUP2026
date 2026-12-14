@@ -1,0 +1,133 @@
+{
+  "arch": "timm:convnext_tiny.fb_in22k_ft_in1k",
+  "epochs": 9,
+  "seeds": [
+    {
+      "seed": 23,
+      "weights": "D:\\codextaiyang\\models\\pv_palette_context_dg\\pv_palette_context_dg_all_s23.pt",
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.3623853573163543
+        },
+        {
+          "epoch": 2,
+          "loss": 0.023435624422733035
+        },
+        {
+          "epoch": 3,
+          "loss": 0.036331932444077474
+        },
+        {
+          "epoch": 4,
+          "loss": 0.03427125169114075
+        },
+        {
+          "epoch": 5,
+          "loss": 0.01145439101197312
+        },
+        {
+          "epoch": 6,
+          "loss": 0.0030634069270782504
+        },
+        {
+          "epoch": 7,
+          "loss": 0.0013355614044853205
+        },
+        {
+          "epoch": 8,
+          "loss": 0.003658491205118312
+        },
+        {
+          "epoch": 9,
+          "loss": 0.0014112649406756307
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "weights": "D:\\codextaiyang\\models\\pv_palette_context_dg\\pv_palette_context_dg_all_s47.pt",
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.4313484095537267
+        },
+        {
+          "epoch": 2,
+          "loss": 0.02726100236436775
+        },
+        {
+          "epoch": 3,
+          "loss": 0.023567301132246497
+        },
+        {
+          "epoch": 4,
+          "loss": 0.025057828315247693
+        },
+        {
+          "epoch": 5,
+          "loss": 0.006197998728881624
+        },
+        {
+          "epoch": 6,
+          "loss": 0.0021905794948868427
+        },
+        {
+          "epoch": 7,
+          "loss": 0.004605884067023173
+        },
+        {
+          "epoch": 8,
+          "loss": 0.0009635924337959324
+        },
+        {
+          "epoch": 9,
+          "loss": 0.0005953333333363042
+        }
+      ]
+    },
+    {
+      "seed": 71,
+      "weights": "D:\\codextaiyang\\models\\pv_palette_context_dg\\pv_palette_context_dg_all_s71.pt",
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.41416070613457767
+        },
+        {
+          "epoch": 2,
+          "loss": 0.02988821777176667
+        },
+        {
+          "epoch": 3,
+          "loss": 0.027033177279528253
+        },
+        {
+          "epoch": 4,
+          "loss": 0.015134474107769006
+        },
+        {
+          "epoch": 5,
+          "loss": 0.006802364623701015
+        },
+        {
+          "epoch": 6,
+          "loss": 0.004632407847196985
+        },
+        {
+          "epoch": 7,
+          "loss": 0.0015749154862115464
+        },
+        {
+          "epoch": 8,
+          "loss": 0.0029060800245929884
+        },
+        {
+          "epoch": 9,
+          "loss": 0.0008470394252914826
+        }
+      ]
+    }
+  ],
+  "source_read_only": "C:\\AICUP_太陽面板"
+}

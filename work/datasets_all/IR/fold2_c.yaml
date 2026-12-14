@@ -1,0 +1,6 @@
+path: C:/AICUP_太陽面板/work/datasets_all/IR
+train: fold2_train_c.txt
+val: fold2_val.txt
+names:
+  0: solar_panel
+  1: hotspot

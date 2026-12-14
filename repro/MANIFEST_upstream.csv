@@ -1,0 +1,28 @@
+﻿layer,use,path,files,bytes
+B,IR / EO 偵測外框（points_v2：IR 最小外接矩形 ×1.02、EO 凸包）,work\preds_test_v2b.json,1,16697625
+B,各類別信心門檻,work\thresholds.json,1,64
+B,EO 面板外框快取（EO_all_L，1280，geo_eo.py set）,work\hulls65_test_EO_all_L.json,1,6344027
+B,EO 結構修正用外框（EO_all_L，1920 + 3×3 切塊）,work\hulls65_test_EO_all_L_t3v2_f1920.json,1,5933813
+B,主版本彩色選片（含 mix 分數）,work\preds_test_selTC_consq_best.json,1,53014166
+B,Codex 程式（palette-DG、保護換片、成對排序、前景裁切）,repro\codex_src_all,154,1367891
+B,Codex 結果與分數檔,D:\codextaiyang\results,389,2399096471
+C,YOLO IR 面板 / hotspot（YOLO11m-seg 640）,work\runs\IR\weights\best.pt,1,45197417
+C,YOLO EO 面板 / crack（YOLO11m-seg 1280）,work\runs\EO\weights\best.pt,1,45263849
+C,YOLO EO 面板主模型（YOLO11l-seg 1280，全資料）,work\runs\EO_all_L\weights\best.pt,1,55961438
+C,彩色 ConvNeXt 分類器 hot_cnx,work\runs\hotspot_cls_all_cnx.pt,1,111349715
+C,彩色共識分類器 hot_consq（2 seed）,work\runs\hotspot_cls_all_consq_s0.pt,1,111349715
+C,彩色共識分類器 hot_consq（2 seed）,work\runs\hotspot_cls_all_consq_s1.pt,1,111349715
+C,灰階外擴 30% 分類器 hot_m30_4（seed 0）,work\runs\hotspot_cls_all_sw_m30lr1aug_s0.pt,1,111353235
+C,灰階外擴 30% 分類器 hot_m30_4（seed 1）,work\runs\hotspot_cls_all_sw_m30lr1aug_s1.pt,1,111353235
+C,灰階外擴 30% 分類器 hot_m30_4（seed 2）,work\runs\hotspot_cls_all_sw_m30lr1aug_s2.pt,1,111353235
+C,灰階外擴 30% 分類器 hot_m30_4（seed 3）,work\runs\hotspot_cls_all_sw_m30lr1aug_s3.pt,1,111353235
+C,VLM Qwen3-VL-4B（vlm_avg）,models\Qwen3-VL-4B-Instruct,13,8887291213
+C,VLM Qwen3.8-27B（q38_avg3）,models\Qwen3.8-27B,31,55586113293
+C,Codex palette-DG 模型（hot_pdg）,D:\codextaiyang\models\pv_palette_dg,6,668099418
+C,Codex 成對排序模型,D:\codextaiyang\models\pv_pairwise_bceckpt_final,3,334073469
+C,訓練資料（重新訓練才需要）,9_16_train_set,4187,564491407
+C,訓練 IR 偽彩色版（make_color_ir.py，亂數種子 0；seam_calib.py 重算彩色門檻用）,work\color_val,1046,53084079
+C,訓練場景分組（重新訓練才需要）,SolarDefectDataset_supplement\train_groups.csv,1,16752
+C,EO 自我訓練的留出驗證圖偽標註（老師 128/192/256；quad_refine.py pseudoval，重新訓練才需要）,work\pseudo_val_EO.json,1,230777
+C,灰階 IR 自我訓練的留出驗證圖偽標註（老師 128/192；quad_refine.py pseudoval，重新訓練才需要）,work\pseudo_val_IR.json,1,208612
+C,DLLP-CNN 第 1–3 版重新訓練（GPU 不逐位元；鏈內讀已存分數檔）,work\dllp_cnn.py,1,9651

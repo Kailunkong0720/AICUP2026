@@ -1,0 +1,755 @@
+{
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL.json": {
+  "private": {
+   "total": 0.8947086,
+   "text": 1.0,
+   "tiou": 0.84958,
+   "crack": 0.99103,
+   "hot": 0.60955,
+   "solar": 0.94816,
+   "rank": "42/348"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX60.json": {
+  "private": {
+   "total": 0.8941233,
+   "text": 1.0,
+   "tiou": 0.84874,
+   "crack": 0.99103,
+   "hot": 0.60712,
+   "solar": 0.94808,
+   "rank": "43/348"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX100.json": {
+  "private": {
+   "total": 0.8938683,
+   "text": 1.0,
+   "tiou": 0.84838,
+   "crack": 0.99103,
+   "hot": 0.60619,
+   "solar": 0.94792,
+   "rank": "43/348"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_V2P20_CL.json": {
+  "private": {
+   "total": 0.8932869,
+   "text": 1.0,
+   "tiou": 0.84755,
+   "crack": 0.99103,
+   "hot": 0.60369,
+   "solar": 0.94792,
+   "rank": "45/348"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ13.json": {
+  "private": {
+   "total": 0.8963517,
+   "text": 1.0,
+   "tiou": 0.85193,
+   "crack": 0.99103,
+   "hot": 0.61649,
+   "solar": 0.94826,
+   "rank": "38/349"
+  },
+  "note": "CX80_CL + 白亮小方框 13 片（work/sq_marker.py；新高）"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45.json": {
+  "private": {
+   "total": 0.8999249,
+   "text": 1.0,
+   "tiou": 0.85703,
+   "crack": 0.99103,
+   "hot": 0.63157,
+   "solar": 0.9485,
+   "rank": "31/349"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65.json": {
+  "private": {
+   "total": 0.9055026,
+   "text": 1.0,
+   "tiou": 0.865,
+   "crack": 0.99103,
+   "hot": 0.65517,
+   "solar": 0.9488,
+   "rank": "25/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2.json": {
+  "private": {
+   "total": 0.9118548,
+   "text": 1.0,
+   "tiou": 0.87407,
+   "crack": 0.99103,
+   "hot": 0.68192,
+   "solar": 0.94927,
+   "rank": "20/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU20.json": {
+  "private": {
+   "total": 0.913732,
+   "text": 1.0,
+   "tiou": 0.87676,
+   "crack": 0.99103,
+   "hot": 0.68986,
+   "solar": 0.94937,
+   "rank": "16/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_F3OUT20.json": {
+  "private": {
+   "total": 0.9112516,
+   "text": 1.0,
+   "tiou": 0.87321,
+   "crack": 0.99103,
+   "hot": 0.67948,
+   "solar": 0.94913,
+   "rank": "21/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU40.json": {
+  "private": {
+   "total": 0.9147302,
+   "text": 1.0,
+   "tiou": 0.87818,
+   "crack": 0.99103,
+   "hot": 0.69411,
+   "solar": 0.94941,
+   "rank": "13/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU40_HN9.json": {
+  "private": {
+   "total": 0.914011,
+   "text": 1.0,
+   "tiou": 0.87715,
+   "crack": 0.99103,
+   "hot": 0.69113,
+   "solar": 0.9493,
+   "rank": "16/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU40_RM50.json": {
+  "private": {
+   "total": 0.9164675,
+   "text": 1.0,
+   "tiou": 0.88066,
+   "crack": 0.99103,
+   "hot": 0.70127,
+   "solar": 0.94969,
+   "rank": "12/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU40_RM80.json": {
+  "private": {
+   "total": 0.9174799,
+   "text": 1.0,
+   "tiou": 0.88211,
+   "crack": 0.99103,
+   "hot": 0.70545,
+   "solar": 0.94985,
+   "rank": "12/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU60_RM50.json": {
+  "private": {
+   "total": 0.9179817,
+   "text": 1.0,
+   "tiou": 0.88283,
+   "crack": 0.99103,
+   "hot": 0.70768,
+   "solar": 0.94977,
+   "rank": "12/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80.json": {
+  "private": {
+   "total": 0.9190249,
+   "text": 1.0,
+   "tiou": 0.88432,
+   "crack": 0.99103,
+   "hot": 0.71206,
+   "solar": 0.94987,
+   "rank": "11/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_HC37.json": {
+  "private": {
+   "total": 0.9178832,
+   "text": 1.0,
+   "tiou": 0.88269,
+   "crack": 0.99103,
+   "hot": 0.70719,
+   "solar": 0.94984,
+   "rank": "12/351"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD20.json": {
+  "private": {
+   "total": 0.9203304,
+   "text": 1.0,
+   "tiou": 0.88618,
+   "crack": 0.99103,
+   "hot": 0.71758,
+   "solar": 0.94994,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPRM37.json": {
+  "private": {
+   "total": 0.9165079,
+   "text": 1.0,
+   "tiou": 0.88072,
+   "crack": 0.99103,
+   "hot": 0.70148,
+   "solar": 0.94966,
+   "rank": "14/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD40.json": {
+  "private": {
+   "total": 0.9208844,
+   "text": 1.0,
+   "tiou": 0.88697,
+   "crack": 0.99103,
+   "hot": 0.71998,
+   "solar": 0.94992,
+   "rank": "8/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD60.json": {
+  "private": {
+   "total": 0.9217509,
+   "text": 1.0,
+   "tiou": 0.88821,
+   "crack": 0.99103,
+   "hot": 0.72369,
+   "solar": 0.94991,
+   "rank": "7/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90.json": {
+  "private": {
+   "total": 0.9227014,
+   "text": 1.0,
+   "tiou": 0.88957,
+   "crack": 0.99103,
+   "hot": 0.72777,
+   "solar": 0.94991,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD120.json": {
+  "private": {
+   "total": 0.9226991,
+   "text": 1.0,
+   "tiou": 0.88957,
+   "crack": 0.99103,
+   "hot": 0.72782,
+   "solar": 0.94985,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPADD20.json": {
+  "private": {
+   "total": 0.9213751,
+   "text": 1.0,
+   "tiou": 0.88767,
+   "crack": 0.99103,
+   "hot": 0.72229,
+   "solar": 0.9497,
+   "rank": "10/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15.json": {
+  "private": {
+   "total": 0.9229459,
+   "text": 1.0,
+   "tiou": 0.88992,
+   "crack": 0.99103,
+   "hot": 0.72876,
+   "solar": 0.94996,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_ENSRM10.json": {
+  "private": {
+   "total": 0.9222275,
+   "text": 1.0,
+   "tiou": 0.88889,
+   "crack": 0.99103,
+   "hot": 0.72574,
+   "solar": 0.94991,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GT120A15.json": {
+  "private": {
+   "total": 0.9228865,
+   "text": 1.0,
+   "tiou": 0.88983,
+   "crack": 0.99103,
+   "hot": 0.72854,
+   "solar": 0.94994,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10.json": {
+  "private": {
+   "total": 0.9230043,
+   "text": 1.0,
+   "tiou": 0.89,
+   "crack": 0.99103,
+   "hot": 0.72898,
+   "solar": 0.94999,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_GTS90RM10.json": {
+  "private": {
+   "total": 0.9219618,
+   "text": 1.0,
+   "tiou": 0.88851,
+   "crack": 0.99103,
+   "hot": 0.72459,
+   "solar": 0.94992,
+   "rank": "10/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_GTCXRM10.json": {
+  "private": {
+   "total": 0.9227497,
+   "text": 1.0,
+   "tiou": 0.88964,
+   "crack": 0.99103,
+   "hot": 0.72789,
+   "solar": 0.95,
+   "rank": "10/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_BLOB20.json": {
+  "private": {
+   "total": 0.9212073,
+   "text": 1.0,
+   "tiou": 0.88743,
+   "crack": 0.99103,
+   "hot": 0.72154,
+   "solar": 0.94973,
+   "rank": "13/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20.json": {
+  "private": {
+   "total": 0.9233502,
+   "text": 1.0,
+   "tiou": 0.8905,
+   "crack": 0.99103,
+   "hot": 0.73047,
+   "solar": 0.94999,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_CALADD40.json": {
+  "private": {
+   "total": 0.9220935,
+   "text": 1.0,
+   "tiou": 0.8887,
+   "crack": 0.99103,
+   "hot": 0.72527,
+   "solar": 0.94981,
+   "rank": "11/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_MVF1.json": {
+  "private": {
+   "total": 0.919148,
+   "text": 1.0,
+   "tiou": 0.88449,
+   "crack": 0.99103,
+   "hot": 0.71766,
+   "solar": 0.94479,
+   "rank": "17/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_MVF05.json": {
+  "private": {
+   "total": 0.9219982,
+   "text": 1.0,
+   "tiou": 0.88856,
+   "crack": 0.99103,
+   "hot": 0.72636,
+   "solar": 0.9483,
+   "rank": "12/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_CGF.json": {
+  "private": {
+   "total": 0.9233418,
+   "text": 1.0,
+   "tiou": 0.89048,
+   "crack": 0.99103,
+   "hot": 0.73043,
+   "solar": 0.94999,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_CGF2.json": {
+  "private": {
+   "total": 0.9232463,
+   "text": 1.0,
+   "tiou": 0.89035,
+   "crack": 0.99103,
+   "hot": 0.73002,
+   "solar": 0.94999,
+   "rank": "10/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_GP1.json": {
+  "private": {
+   "total": 0.9233505,
+   "text": 1.0,
+   "tiou": 0.8905,
+   "crack": 0.99103,
+   "hot": 0.73046,
+   "solar": 0.95,
+   "rank": "9/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_GP2.json": {
+  "private": {
+   "total": 0.923345,
+   "text": 1.0,
+   "tiou": 0.89049,
+   "crack": 0.99103,
+   "hot": 0.73048,
+   "solar": 0.94996,
+   "rank": "10/352"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVFIX.json": {
+  "private": {
+   "total": 0.9233502,
+   "text": 1.0,
+   "tiou": 0.8905,
+   "crack": 0.99103,
+   "hot": 0.73047,
+   "solar": 0.94999,
+   "rank": "9/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVGR.json": {
+  "private": {
+   "total": 0.9231695,
+   "text": 1.0,
+   "tiou": 0.89024,
+   "crack": 0.99103,
+   "hot": 0.72972,
+   "solar": 0.94996,
+   "rank": "12/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_COMBO2.json": {
+  "private": {
+   "total": 0.923172,
+   "text": 1.0,
+   "tiou": 0.89024,
+   "crack": 0.99103,
+   "hot": 0.72972,
+   "solar": 0.94997,
+   "rank": "12/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10.json": {
+  "private": {
+   "total": 0.9235905,
+   "text": 1.0,
+   "tiou": 0.89084,
+   "crack": 0.99103,
+   "hot": 0.73144,
+   "solar": 0.95005,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_CONS21.json": {
+  "private": {
+   "total": 0.9223836,
+   "text": 1.0,
+   "tiou": 0.88911,
+   "crack": 0.99103,
+   "hot": 0.72649,
+   "solar": 0.94983,
+   "rank": "15/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HDRM10.json": {
+  "private": {
+   "total": 0.9235436,
+   "text": 1.0,
+   "tiou": 0.89077,
+   "crack": 0.99103,
+   "hot": 0.73122,
+   "solar": 0.95007,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_PU80RM11.json": {
+  "private": {
+   "total": 0.9232347,
+   "text": 1.0,
+   "tiou": 0.89033,
+   "crack": 0.99103,
+   "hot": 0.72992,
+   "solar": 0.95005,
+   "rank": "13/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_CRKUP.json": {
+  "private": {
+   "total": 0.9187672,
+   "text": 1.0,
+   "tiou": 0.88395,
+   "crack": 0.97036,
+   "hot": 0.73144,
+   "solar": 0.95005,
+   "rank": "19/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_CRKDN.json": {
+  "private": {
+   "total": 0.9194842,
+   "text": 1.0,
+   "tiou": 0.88497,
+   "crack": 0.97343,
+   "hot": 0.73144,
+   "solar": 0.95005,
+   "rank": "16/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4.json": {
+  "private": {
+   "total": 0.9236647,
+   "text": 1.0,
+   "tiou": 0.89095,
+   "crack": 0.99103,
+   "hot": 0.73174,
+   "solar": 0.95006,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10.json": {
+  "private": {
+   "total": 0.9242143,
+   "text": 1.0,
+   "tiou": 0.89173,
+   "crack": 0.99103,
+   "hot": 0.73402,
+   "solar": 0.95015,
+   "rank": "9/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_S90BOT15.json": {
+  "private": {
+   "total": 0.9233242,
+   "text": 1.0,
+   "tiou": 0.89046,
+   "crack": 0.99103,
+   "hot": 0.73029,
+   "solar": 0.95006,
+   "rank": "12/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40.json": {
+  "private": {
+   "total": 0.924534,
+   "text": 1.0,
+   "tiou": 0.89219,
+   "crack": 0.99103,
+   "hot": 0.73531,
+   "solar": 0.95022,
+   "rank": "9/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40.json": {
+  "private": {
+   "total": 0.925461,
+   "text": 1.0,
+   "tiou": 0.89351,
+   "crack": 0.99103,
+   "hot": 0.73916,
+   "solar": 0.95034,
+   "rank": "9/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MSMALL.json": {
+  "private": {
+   "total": 0.9246015,
+   "text": 1.0,
+   "tiou": 0.89228,
+   "crack": 0.99103,
+   "hot": 0.73557,
+   "solar": 0.95025,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MORIG15.json": {
+  "private": {
+   "total": 0.925145,
+   "text": 1.0,
+   "tiou": 0.89306,
+   "crack": 0.99103,
+   "hot": 0.73781,
+   "solar": 0.95034,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MS60.json": {
+  "private": {
+   "total": 0.9248225,
+   "text": 1.0,
+   "tiou": 0.8926,
+   "crack": 0.99103,
+   "hot": 0.73646,
+   "solar": 0.95031,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110.json": {
+  "private": {
+   "total": 0.9255316,
+   "text": 1.0,
+   "tiou": 0.89361,
+   "crack": 0.99103,
+   "hot": 0.73944,
+   "solar": 0.95037,
+   "rank": "9/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MA120.json": {
+  "private": {
+   "total": 0.9254631,
+   "text": 1.0,
+   "tiou": 0.89351,
+   "crack": 0.99103,
+   "hot": 0.73917,
+   "solar": 0.95034,
+   "rank": "10/356"
+  }
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10.json": {
+  "private": {
+   "total": 0.9267212,
+   "text": 1.0,
+   "tiou": 0.89531,
+   "crack": 0.99103,
+   "hot": 0.74443,
+   "solar": 0.95047,
+   "rank": "13/364"
+  },
+  "note": "DLLP-CNN 加 10（約 94% 真）"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNRM10.json": {
+  "private": {
+   "total": 0.9260959,
+   "text": 1.0,
+   "tiou": 0.89442,
+   "crack": 0.99103,
+   "hot": 0.74178,
+   "solar": 0.95045,
+   "rank": "13/364"
+  },
+  "note": "DLLP-CNN 刪 10（約 14% 真）"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10.json": {
+  "private": {
+   "total": 0.9272869,
+   "text": 1.0,
+   "tiou": 0.89612,
+   "crack": 0.99103,
+   "hot": 0.74678,
+   "solar": 0.95055,
+   "rank": "12/364"
+  },
+  "note": "合併；加總預測 0.9272855"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD60_CNNRM30.json": {
+  "private": {
+   "total": 0.9274461,
+   "text": 1.0,
+   "tiou": 0.89635,
+   "crack": 0.99103,
+   "hot": 0.74749,
+   "solar": 0.95053,
+   "rank": "12/364"
+  },
+  "note": "CNN 加 60 刪 30；段 11–60/11–30 淨 +.00071 hot"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD40_CNNRM20.json": {
+  "private": {
+   "total": 0.9264186,
+   "text": 1.0,
+   "tiou": 0.89488,
+   "crack": 0.99103,
+   "hot": 0.74317,
+   "solar": 0.95044,
+   "rank": "14/364"
+  },
+  "note": "CNN 加 40 刪 20；段 A（加 11–40 / 刪 11–20）−.00361 hot"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB.json": {
+  "private": {
+   "total": 0.9283121,
+   "text": 1.0,
+   "tiou": 0.89758,
+   "crack": 0.99103,
+   "hot": 0.75109,
+   "solar": 0.95063,
+   "rank": "11/364"
+  },
+  "note": "10:10 + 段 B；預測 0.9283144"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120.json": {
+  "private": {
+   "total": 0.9286656,
+   "text": 1.0,
+   "tiou": 0.89809,
+   "crack": 0.99103,
+   "hot": 0.75253,
+   "solar": 0.95071,
+   "rank": "11/364"
+  },
+  "note": "SEGB + 刪 CNN 11–20（約 24% 真）"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120_ENSA0R30.json": {
+  "private": {
+   "total": 0.9287899,
+   "text": 1.0,
+   "tiou": 0.89827,
+   "crack": 0.99103,
+   "hot": 0.75295,
+   "solar": 0.95082,
+   "rank": "12/364"
+  },
+  "note": "共識刪 30（約 40% 真）"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120_ENSA0R30_ENSA20R0.json": {
+  "private": {
+   "total": 0.9286306,
+   "text": 1.0,
+   "tiou": 0.89804,
+   "crack": 0.99103,
+   "hot": 0.75233,
+   "solar": 0.95076,
+   "rank": "13/364"
+  },
+  "note": "共識加 20（約 32% 真）❌"
+ },
+ "submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120_ENSA0R30_RA20.json": {
+  "private": {
+   "total": 0.9289086
+  },
+  "note": "最終最佳：v1 引導加回 20（ENSA20 前 10 + ENS 刪 30 前 10）；子分數使用者未提供"
+ }
+}

@@ -1,0 +1,197 @@
+# AI CUP 2026 太陽能板瑕疵檢測與根因分析：程式碼說明
+
+本套件包含產生最終提交檔所需的程式、設定、模型權重與中間檔。方法說明見另外繳交的競賽報告，本文件只說明安裝與執行方式。
+
+| 項目 | 內容 |
+|---|---|
+| 最終提交檔 | `submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120_ENSA0R30_RA20.json` |
+| SHA-256 | `7D07A03A8C5A370CB7384832743B68F067CCC66625339D02E1290EBD7554A235` |
+| Public 分數 | 0.9289086 |
+| 對照檔 | `final_submission\`（當時上傳的檔案，重建腳本不會讀取） |
+
+重現分為三個層級，可依需要選擇：
+
+| 層級 | 起點 | 內容 | 時間 | 說明 |
+|---|---|---|---|---|
+| A | 已存檔的上游輸出與權重 | 61 步腳本，逐步比對 SHA-256，得到最終提交檔 | 約 3 小時 51 分鐘 | 第 4 節 |
+| B | 測試影像與模型權重 | 重新推論偵測外框、面板分數與三個基礎提交檔 | 約 40 分鐘（不含視覺語言模型） | 第 5 節、`UPSTREAM.md` 第 2 節 |
+| C | 官方訓練集與外部資料集 | 重新訓練全部模型 | 約 39 小時，另加面板分類器 | 第 6 節、`UPSTREAM.md` 第 3 節 |
+
+## 1. 硬體與軟體需求
+
+| 項目 | 需求 | 原始電腦 |
+|---|---|---|
+| 作業系統 | Windows 10 或 11，內建的 Windows PowerShell 5.1 | Windows 11 Enterprise（10.0.26200） |
+| Python | 3.13 | 3.13.10 |
+| GPU | 建議 NVIDIA GPU，8 GB 以上；無 GPU 時層級 A 仍可執行，但較慢 | RTX 5070 Ti，16 GB，驅動程式 610.88 |
+| 系統記憶體 | 32 GB 以上 | 64 GB |
+| 磁碟空間 | 解壓後 `*_code.zip` 約 3.4 GB、`*_weights.zip` 約 8.4 GB；Python 環境約 5.3 GB；執行時的輸出約 1.5 GB | — |
+
+訓練 EO 模型與執行 Qwen3.8-27B 需要 16 GB GPU 記憶體。
+
+## 2. 安裝
+
+套件分為 `*_code.zip` 與 `*_weights.zip`。前者包含層級 A 所需的全部程式、權重與資料；後者是層級 B 使用的上游模型權重，只重建最終提交檔時不需要。兩者請解壓縮到同一個英文路徑，例如 `D:\aicup_solar`，並在該資料夾開啟 PowerShell：
+
+```
+py -3.13 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+```
+
+第 1 行建立虛擬環境 `.venv`；第 2 行安裝 `requirements.txt` 列出的全部套件，版本與原始電腦相同。`requirements.txt` 的第一行已指定 PyTorch 官方的下載網址，pip 會自動從該處取得支援 CUDA 12.8 的 PyTorch。安裝約需 8 分鐘，完成後約占 5.3 GB。
+
+重現腳本會優先使用 `.venv`。若要使用其他 Python，請設定環境變數 `REPRO_PY`。ConvNeXt 的 ImageNet 權重已附於 `cache\`，層級 A 不需要網路連線。
+
+## 3. 資料放置
+
+套件不含主辦單位的影像，請放到以下位置，檔名不可更改：
+
+```
+<套件根目錄>\
+├─ 9_30_test_set\test\EO\image\test_XXX.jpg      測試集 EO，696 張（必要）
+├─ 9_30_test_set\test\IR\image\test_XXX.jpg      測試集 IR，696 張（必要）
+└─ 9_16_train_set\train\EO、IR\                  訓練集（選用，重新訓練時需要）
+```
+
+層級 A 只需要測試影像。第 31 步的接縫門檻由訓練集標註統計而得；若放置了完整的訓練集，並先在 `work\` 執行 `python make_color_val.py` 產生上色影像，腳本會重新計算門檻，否則使用已存檔的 `work\seam_fragfix_calib.json`。兩種情況都會比對 SHA-256。外部資料集只在重新訓練時需要。
+
+## 4. 層級 A：重建最終提交檔
+
+```
+powershell -ExecutionPolicy Bypass -File repro\rebuild_final.ps1 -UseCached
+```
+
+腳本依序執行 61 步，輸出寫到 `repro_out\`，每個檢查點顯示 `OK: … is byte-identical` 或 `DIFF`。最後一行應為：
+
+```
+FINAL SUBMISSION (Public 0.9289086) = …\repro_out\submission_…_RA20.json
+```
+
+`-UseCached` 供不同電腦使用。GPU 神經網路、CPU 學習模型與 OpenCV 步驟的輸出若因硬體或驅動程式而不同，腳本會顯示差異摘要，並改用 `final_package_1202\cache\` 內的參考輸出繼續；參考輸出在使用前須通過 SHA-256 檢查。其餘確定性步驟與最終提交檔不提供參考輸出，必須在本機算出相同結果。腳本結束前會列出使用了哪些參考輸出。不加 `-UseCached` 時，任何一步不同即停止。
+
+比對最終檔：
+
+```
+Get-FileHash (Get-ChildItem repro_out\*_ENSA0R30_RA20.json) -Algorithm SHA256
+```
+
+### 驗證紀錄
+
+2026 年 12 月 10 日至 11 日，在原始電腦依本文件的步驟從頭執行一次：將 `*_code.zip` 解壓到新的資料夾，只放入測試影像，依第 2 節建立新的 Python 環境，再執行下列驗證工具。
+
+| 項目 | 結果 |
+|---|---|
+| 檢查點 | 193 個檔案、共 291 次 SHA-256 比對，全部相同 |
+| 最終提交檔 | SHA-256 為 `7D07A03A…A235`，與上傳的檔案逐位元相同 |
+| 參考輸出 | 未使用（`CACHED REFERENCES USED: none`） |
+| 套件外的檔案 | 未讀取（`AUDIT OK`） |
+| 執行時間 | 230.7 分鐘，量測時同步記錄開啟的檔案；安裝環境另需約 7 分鐘 |
+
+另外放置完整訓練集執行第 31 步，重新計算的門檻檔亦與存檔逐位元相同。以上驗證都在同一臺電腦進行，尚未在不同型號的 GPU 上執行；不同硬體的處理方式見上述 `-UseCached` 的說明。
+
+也可以使用驗證工具，一次完成重建、比對與檔案相依檢查：
+
+```
+powershell -ExecutionPolicy Bypass -File repro\verify_package.ps1 -Audit -UseCached
+```
+
+`-Audit` 會列出執行期間讀取的套件外檔案；`-OtherMachine` 模擬沒有 GPU 且不支援 AVX2 的電腦，需搭配 `-UseCached`。全部通過時顯示 `ALL OK`。
+
+## 5. 層級 B：由權重重新推論
+
+需先解壓縮 `*_weights.zip`。在 `work\` 執行：
+
+```
+cd work
+$env:PYTHONUTF8 = "1"
+..\.venv\Scripts\python.exe rebuild_upstream.py
+```
+
+腳本依序重新產生偵測外框、面板清單、面板分數、三個基礎提交檔、palette-DG 與成對排序的選片結果、外部資料偵測器與 MuSc 的分數，後面的步驟使用前面重新產生的檔案，並逐項與存檔比對。新檔寫入 `work\upstream_new\`，結束時還原存檔，不影響層級 A。
+
+2026 年 12 月 11 日在第 4 節的解壓縮資料夾執行，共 39.8 分鐘，31 項比對中有 29 項逐位元相同，包括偵測外框、重新計算的面板分數、三個基礎提交檔與 palette-DG 的選片。不同的兩項都出自成對排序：57% 的面板分數相同，其餘最大相差 0.021，全部面板平均相差 0.0002；以這些分數重新混合後，有 2 片偽彩色面板的判定與存檔不同（加入與移除各 1 片）。
+
+MuSc 在首次執行時會從 Hugging Face 下載 DINOv2 權重，其餘步驟不需要網路連線。
+
+視覺語言模型的分數與其餘特徵欄位沿用存檔，原因與各項的個別指令見 `UPSTREAM.md` 第 2 節。61 步腳本會核對輸入檔的 SHA-256，因此使用存檔，而不是重新推論的檔案。
+
+## 6. 層級 C：從訓練到提交
+
+1. 依第 3 節放置官方訓練集，外部資料集依 `UPSTREAM.md` 第 1 節放置。
+2. 依 `UPSTREAM.md` 第 3 節的順序訓練：偵測模型 → 四角點回歸 → 面板分類器 → 外部資料模型 → 方框 CNN 與 DLLP-CNN。
+3. 依第 5 節重新推論，產生上游輸入檔。
+4. 執行第 4 節的腳本，不加 `-UseCached`。因權重已不同，檢查點會顯示 `MISMATCH`；此時請依 `repro\rebuild_final.ps1` 內各步驟的 Python 指令逐步執行。
+
+偽彩色 hotspot 的後段步驟使用由排行榜分數反推的批次真比例作為訓練標籤，數值已寫在 `work\dllp_cnn.py`、`dllp_cnn2.py`、`sup_color.py` 與 `sup_llp.py`，不需要再次上傳即可重現。
+
+### 主要訓練時間（RTX 5070 Ti）
+
+| 模型 | 時間 |
+|---|---|
+| YOLO11 分割（EO 2 個、IR 1 個） | 2.3 小時 |
+| YOLO11／YOLO26 旋轉框（5 個） | 3.5 小時 |
+| 四角點回歸（19 個） | 22.8 小時 |
+| PV-HSD 偵測器（3 個） | 7.3 小時 |
+| Roboflow、ThermoSolar-PV 偵測器（2 個） | 2.7 小時 |
+| DLLP-CNN（16 個） | 0.7 小時 |
+| ConvNeXt／ResNet 面板分類器 | 每個數分鐘 |
+
+### 主要推論時間（696 張影像，RTX 5070 Ti）
+
+| 步驟 | 時間 | 尖峰 GPU 記憶體 |
+|---|---|---|
+| YOLO11m-seg（IR，640） | 11.1 秒 | 0.32 GB |
+| YOLO11m-seg（EO 裂紋，1280） | 22.8 秒 | 1.20 GB |
+| YOLO11l-seg（EO 面板，1920） | 34.9 秒 | 1.24 GB |
+| YOLO11m-OBB（EO，1280） | 16.2 秒 | 0.31 GB |
+| 四角點回歸 ×3（EO） | 722.0 秒 | 1.88 GB |
+| 四角點回歸 ×3（IR） | 205.6 秒 | 1.60 GB |
+| ConvNeXt ×8 分類器（IR） | 128.4 秒 | 1.41 GB |
+
+## 7. 目錄結構
+
+| 路徑 | 內容 |
+|---|---|
+| `README.md` | 本文件 |
+| `UPSTREAM.md` | 上游推論指令、比對結果與各模型的訓練指令 |
+| `REPRODUCE.md` | 61 步各步的指令、輸出與 SHA-256 |
+| `ENVIRONMENT.md`、`requirements.txt` | 原始電腦的套件版本 |
+| `work\` | 前處理、訓練、推論與後處理程式；`work\runs\` 為模型權重、訓練設定與訓練紀錄 |
+| `repro\rebuild_final.ps1` | 產生最終提交檔的 61 步腳本（提交檔產生程式） |
+| `work\rebuild_upstream.py` | 由測試影像與權重重新產生上游輸入檔並比對（第 5 節） |
+| `repro\codex_src_all\` | palette-DG、成對排序與前景裁切的程式 |
+| `repro\MANIFEST_A.csv` | 套件內每個檔案的路徑、大小與 SHA-256 |
+| `codex_workdir\` | palette-DG 與成對排序的權重、分數檔 |
+| `external_data\` | PV-HSD 偵測器權重；重新訓練時外部資料集的放置位置 |
+| `final_package_1202\cache\` | `-UseCached` 使用的參考輸出 |
+| `cache\` | ConvNeXt 的 ImageNet 權重 |
+| `author-kit_1012\` | 主辦單位提供的格式檢查程式 |
+| `report\` | 報告使用的圖表與驗證結果 |
+| `final_submission\` | 當時上傳的最終提交檔 |
+| `work\private_1201.md` | 12 月 1 日至 4 日各檔案的上傳成績 |
+
+### 偽標籤與自製資料
+
+| 檔案 | 用途 | 產生程式 |
+|---|---|---|
+| `FINAL_submission_colqS3.json`、`FINAL_submission_colqSP5sol.json`、`FINAL_submission_EOsp.json` | 四角點自我訓練的偽標籤（偽彩色、EO、灰階 IR） | `repro\rebuild_final.ps1` 第 13、22、23 步 |
+| `work\pseudo_val_EO.json`、`work\pseudo_val_IR.json` | 留出影像的偽標籤 | `work\quad_refine.py pseudoval` |
+| `work\sq_marker_hits_f2_t8.json`、`work\sq_pos_r2.json` | 方框 CNN 的正例 | `work\sq_marker.py`、`sq_filter2.py`、`sq_dedup.py` |
+| `work\color_val\IR\` | 以測試集色盤上色的訓練影像 | `work\make_color_val.py`（由官方影像上色，未附；執行後與原檔逐位元相同） |
+
+## 8. 重現範圍與已知差異
+
+- 層級 A 的確定性步驟與最終提交檔可逐位元重現。
+- 層級 B 的 31 項輸出有 29 項逐位元相同；成對排序的分數略有不同，使 2 片偽彩色面板的判定不同（第 5 節）。比對時發現，分類器的批次組成也會影響結果：共識分類器改為逐張影像推論時，分數最大相差 0.0043，因此 `cons_score.py` 沿用原本每批 512 片的方式。
+- 層級 C 的 GPU 訓練不具決定性。共識分類器由 1 個種子改為 4 個種子平均時，31 片面板的判定不同，hotspot 的 TIoU 相差 0.016；DLLP-CNN 以相同程式與種子重新訓練後，最終檔有 38 片偽彩色面板的判定不同（共 16,377 片）。重新訓練全部模型時，差異可能達到或超過此幅度。
+- DLLP-CNN 在比賽期間只保存分數，`work\runs\dllp_retrain\` 的權重為賽後重新訓練所得。層級 A 使用比賽時的分數檔。
+- 視覺語言模型、PV-HSD 面板分類器與 LoRA 的權重未附，原因見 `UPSTREAM.md` 第 4 節；分數檔均已附上。
+- 重建腳本第 5 步（`work\crack_fix.py`）將 test_552 的一個 crack 改為 solar_panel。此修改是檢視影像後決定的，不是通用規則，Public 分數不受影響，說明見報告「貳」之五。
+
+## 9. 常見問題
+
+| 狀況 | 處理方式 |
+|---|---|
+| 系統停用指令碼執行 | 指令需包含 `-ExecutionPolicy Bypass` |
+| 顯示 `MISMATCH` 後停止 | 加上 `-UseCached`；若仍停止，請核對 `requirements.txt` 的套件版本與第 3 節的影像檔 |
+| 第 52 步結果不同 | 校準 MLP 固定使用 20 個 CPU 執行緒，執行緒數不同會改變結果；`-UseCached` 會改用參考輸出 |

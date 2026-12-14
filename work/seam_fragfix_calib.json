@@ -1,0 +1,26 @@
+{
+ "EO": {
+  "n_seam": 1174,
+  "n_frag": 2099,
+  "seam_p1": 1.345,
+  "seam_med": 4.62,
+  "frag_med": 1.83,
+  "frag_below_thr": 0.288
+ },
+ "IRgray": {
+  "n_seam": 1614,
+  "n_frag": 2107,
+  "seam_p1": 1.279,
+  "seam_med": 5.02,
+  "frag_med": 0.76,
+  "frag_below_thr": 0.741
+ },
+ "IRcol": {
+  "n_seam": 1598,
+  "n_frag": 2118,
+  "seam_p1": 1.402,
+  "seam_med": 4.82,
+  "frag_med": 0.74,
+  "frag_below_thr": 0.799
+ }
+}

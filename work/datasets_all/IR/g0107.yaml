@@ -1,0 +1,6 @@
+path: C:/AICUP_太陽面板/work/datasets_all/IR
+train: g0107_train.txt
+val: g0107_val.txt
+names:
+  0: solar_panel
+  1: hotspot
