@@ -4,6 +4,17 @@
 
 **https://github.com/Kailunkong0720/AICUP2026/releases/tag/v1.0**
 
+## 比賽與成績
+
+本倉庫是 TEAM_10953 參加 **AI CUP 2026「結合少樣本學習、資料生成與多模態視覺語言模型（VLM）之太陽能板瑕疵檢測與根因分析比賽」** 的程式碼。比賽要求在 EO（可見光）與 IR（紅外線熱影像）影像上框出每一片太陽能面板，判定它是正常（solar_panel）、熱斑（hotspot）或裂紋（crack），並為異常面板寫出成因。
+
+| 項目 | 內容 |
+|---|---|
+| 隊伍 | TEAM_10953 |
+| Private Leaderboard | 0.9128458，第 6 名（共 368 隊） |
+| Public Leaderboard | 0.9289086，第 13 名（共 368 隊） |
+| 最終提交檔 | 2026 年 12 月 4 日上傳，SHA-256 為 `7D07A03A8C5A370CB7384832743B68F067CCC66625339D02E1290EBD7554A235` |
+
 ## 一鍵重現：reproduce.ipynb
 
 [`reproduce.ipynb`](reproduce.ipynb) 會從頭重現本隊的最終提交檔，並確認它與本隊 12 月 4 日上傳的檔案逐位元相同（Public 0.9289086，Private 0.9128458）。
