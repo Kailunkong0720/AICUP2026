@@ -1,8 +1,54 @@
 # AI CUP 2026 太陽能板瑕疵檢測與根因分析（TEAM_10953）
 
-本倉庫放的是程式與說明文件，方便直接在網頁上閱讀；模型權重與中間檔太大，不放在倉庫裡。完整的程式碼包放在本倉庫的 **Releases** 頁面。
+本倉庫放的是程式與說明文件，方便直接在網頁上閱讀。模型權重、中間檔與偽標籤太大，不放在倉庫裡，而是打包成程式碼包，放在 Releases 頁面：
 
-## 下載完整的程式碼包
+**https://github.com/Kailunkong0720/AICUP2026/releases/tag/v1.0**
+
+## 一鍵重現：reproduce.ipynb
+
+[`reproduce.ipynb`](reproduce.ipynb) 會從頭重現本隊的最終提交檔，並確認它與本隊 12 月 4 日上傳的檔案逐位元相同（Public 0.9289086，Private 0.9128458）。
+
+**使用方式**
+
+1. 下載 `reproduce.ipynb`，放進一個新的空資料夾，路徑越短越好，例如 `D:\aicup\`。程式碼包內最長的檔名有 221 個字元，路徑太長時 Windows 無法解壓縮，筆記本會在第 1 步檢查並提示。
+2. 準備主辦單位的測試影像（見下方「資料在哪裡」）。
+3. 用 VS Code（加裝 Jupyter 擴充套件）或 JupyterLab 開啟筆記本，把第一格的 `TEST_DIR` 改成測試影像所在的資料夾。
+4. 執行全部儲存格。
+
+**筆記本會依序做這些事**
+
+| 步驟 | 內容 | 時間（參考） |
+|---|---|---|
+| 1 | 檢查作業系統、Python 3.13、路徑長度、磁碟空間與測試影像 | 數秒 |
+| 2 | 從 Releases 下載程式碼包的分割檔，逐一檢查 SHA-256 | 依網路速度，約 3 GB |
+| 3 | 合併分割檔、解壓縮 | 數分鐘 |
+| 4 | 把測試影像複製到程式碼包內 | 數秒 |
+| 5 | 建立虛擬環境，安裝 `requirements.txt` | 約 8 分鐘 |
+| 6 | 執行 61 步重建腳本 `repro\rebuild_final.ps1` | 只用 CPU，原始電腦約 4 小時 |
+| 7 | 比對最終提交檔的 SHA-256，另存為筆記本旁的 `submission.json` | 數秒 |
+| 8 | （選用，`RUN_UPSTREAM = True`）由測試影像重新推論上游輸出 | 約 40 分鐘，需要 NVIDIA GPU |
+
+**需求**：Windows 10 或 11、Python 3.13、網路連線；磁碟空間約 20 GB（第 8 步另需約 25 GB）。
+
+中途中斷時，再執行一次全部儲存格即可，已完成的步驟會自動略過。執行過程同時寫入 `reproduce_log.txt`。
+
+**實測（2026-12-15）**：在本隊電腦（Intel Core Ultra 7 265K、RTX 5070 Ti）上，把筆記本放進全新的資料夾從頭執行：下載 11 分鐘、安裝 2 分鐘（這台電腦已有套件快取，全新電腦約 8 分鐘）、重建 240.7 分鐘，共約 4 小時 14 分。291 個檢查點全部相同，沒有使用參考輸出，`submission.json` 與本隊上傳的最終提交檔逐位元相同。在其他電腦上的驗證仍在進行，完成後會更新本段。
+
+## 資料在哪裡
+
+| 資料 | 來源 | 放在程式碼包內的位置 | 用途 |
+|---|---|---|---|
+| 官方測試集（EO、IR 各 696 張） | AI CUP 2026 主辦單位提供；本倉庫不附，請向主辦單位取得 | `9_30_test_set\test\EO\image\`、`9_30_test_set\test\IR\image\`（使用筆記本時會自動複製） | 推論與重建最終提交檔，必要 |
+| 官方訓練集（EO、IR 各 1,046 張及標註） | 同上 | `9_16_train_set\train\EO\`、`9_16_train_set\train\IR\` | 重新訓練，選用 |
+| 官方訓練分組 `train_groups.csv` | 主辦單位補發；本倉庫不附 | `SolarDefectDataset_supplement\` | 重新訓練時的場地分組，選用 |
+| PV-HSD-2025 | https://huggingface.co/datasets/MisakaMikoto128/PV-HSD-2025 | `external_data\AICUP_ext\PV-HSD-2025\` | 重新訓練熱斑偵測器與面板分類器，選用 |
+| Roboflow：drone-solar-panel-detecton、drone-f1rzo | https://universe.roboflow.com/rio-oq2ip/drone-solar-panel-detecton 、https://universe.roboflow.com/drone-nchun/drone-f1rzo | `external_data\extradata\` | 重新訓練第一個熱點偵測器，選用 |
+| ThermoSolar-PV | https://www.kaggle.com/datasets/pkdarabi/solarpanel | `external_data\extradata\` | 重新訓練第二個熱點偵測器，選用 |
+| 模型權重、中間檔、偽標籤 | 本倉庫 Releases 的程式碼包 | 解壓縮後已在正確位置 | 重建與重新推論 |
+
+只重現最終提交檔時，只需要官方測試集，其餘都由程式碼包提供。外部資料集只用來訓練選片所用的輔助模型；重新訓練的步驟見下方第 6 節與 `UPSTREAM.md` 第 3 節。
+
+## 手動下載完整的程式碼包
 
 GitHub 上的單一檔案必須小於 2 GB，因此兩個壓縮檔各切成數份：
 
@@ -11,7 +57,7 @@ GitHub 上的單一檔案必須小於 2 GB，因此兩個壓縮檔各切成數�
 | `aicup2026_solar_code.zip` | 2.78 GB | `.001`、`.002` |
 | `aicup2026_solar_weights.zip` | 8.38 GB | `.001` 至 `.005` |
 
-1. 把 Releases 頁面上的 7 個分割檔與 `SHA256SUMS.txt` 下載到同一個資料夾。
+1. 到 [Releases 頁面](https://github.com/Kailunkong0720/AICUP2026/releases/tag/v1.0) 下載 7 個分割檔與 `SHA256SUMS.txt`，放在同一個資料夾。
 2. 在該資料夾開啟 Windows PowerShell，執行下列指令，把分割檔接回兩個壓縮檔：
 
 ```
@@ -32,7 +78,7 @@ cmd /c copy /b "$w.001+$w.002+$w.003+$w.004+$w.005" $w
 
 | 項目 | 內容 |
 |---|---|
-| 最終提交檔 | `submission_AUTO_OBBT_EOP_FF26LIS_A80_CX80_CL_SQ45_T8_CN65_R2_PU80_RM80_SUPADD90_LLPRM15_GTPU80RM10_CALADD20_OVCXRM10_HD2130RM4_CALBOT10_M40_MP40_MSMALL_MH110_CNNADD10_CNNRM10_SEGB_R1120_ENSA0R30_RA20.json` |
+| 最終提交檔 | 使用筆記本時為 `submission.json`；手動執行時在 `repro_out\`，檔名以 `_ENSA0R30_RA20.json` 結尾（每經過一步就在檔名加上該步代號，所以很長） |
 | SHA-256 | `7D07A03A8C5A370CB7384832743B68F067CCC66625339D02E1290EBD7554A235` |
 | Public 分數 | 0.9289086 |
 | 對照檔 | `final_submission\`（當時上傳的檔案，重建腳本不會讀取） |
