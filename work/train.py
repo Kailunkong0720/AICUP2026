@@ -15,7 +15,7 @@ from ultralytics import YOLO
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = {
     # EO 是 1920x1080，面板很小，用較大的輸入尺寸；
-    # 單張物件數很多，batch 大於 2 會超過 16GB 顯存而變很慢
+    # 單張物件數很多，batch 大於 2 會超過 16GB 顯示記憶體而變很慢
     "EO": dict(imgsz=1280, batch=2),
     "IR": dict(imgsz=640, batch=16),
 }
@@ -26,11 +26,11 @@ AUG = {
     "strong": dict(degrees=180, flipud=0.5, fliplr=0.5, hsv_v=0.5, scale=0.6,
                    copy_paste=0.3, mixup=0.1),
 }
-# EO 單張物件數多，copy_paste / mixup 會讓物件數暴增而顯存不足，EO 版拿掉這兩項
+# EO 單張物件數多，copy_paste / mixup 會讓物件數暴增而顯示記憶體不足，EO 版拿掉這兩項
 AUG_EO_OVERRIDE = {"strong": dict(copy_paste=0.0, mixup=0.0)}
 
 if __name__ == "__main__":
-    # 限制 PyTorch 只用 90% 顯存：快取超過上限時會先釋放，
+    # 限制 PyTorch 只用 90% 顯示記憶體：快取超過上限時會先釋放，
     # 避免 Windows 把溢出的部分放到系統記憶體而讓訓練慢 5 倍以上
     torch.cuda.set_per_process_memory_fraction(0.9)
     mod = sys.argv[1]

@@ -5,7 +5,7 @@
 （前 1100 名重疊 361～490）、前 900 名亮點比例只有 41% → 調色盤不同造成領域差異（測試圖整片面板偏黃白）。
 做法：外部偽彩色圖 → 亮度（鐵紅調色盤的亮度隨溫度單調增加）→ ir_color.colorize（測試集估出的調色盤，
 色階隨機 = 增強）；ThermoSolar 直接用原始灰階重新上色。驗證集同樣轉換（和測試圖同色調才有參考價值）。
-用 CPU 多程序平行處理。
+用 CPU 多個處理程序平行處理。
 用法：python ext_yolo_prep3.py [workers=12] [out=D:\\太陽面板extradata\\yolo_hot3]
 """
 import os, sys, shutil

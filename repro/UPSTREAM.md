@@ -169,7 +169,7 @@ $env:DLLP_SAVE = "runs/dllp_retrain/v2";    python dllp_cnn2.py mode=fit2  # 第
 $env:DLLP_SAVE = "runs/dllp_retrain/v3";    python dllp_cnn3.py mode=fit   # 第 3 版（6 種子）
 ```
 
-DLLP-CNN 在比賽期間只保存分數，沒有保存權重。`runs\dllp_retrain\` 內的權重是 2026-12-10 以相同程式、資料與種子重新訓練所得。
+DLLP-CNN 在比賽期間只儲存分數，沒有儲存權重。`runs\dllp_retrain\` 內的權重是 2026-12-10 以相同程式、資料與種子重新訓練所得。
 
 重訓分數存於 `runs\dllp_retrain\scores\`，與比賽時存檔分數的比較如下（16,377 片偽彩色面板；重疊片數以 `python dllp_retrain_compare.py scores old=<存檔資料夾> new=<重訓資料夾>` 計算）：
 

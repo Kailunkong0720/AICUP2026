@@ -1,12 +1,12 @@
 # AI CUP 2026 太陽能板瑕疵檢測與根因分析（TEAM_10953）
 
-本倉庫只放最終方法用到的程式與說明文件，方便直接在網頁上閱讀：包括重建最終提交檔的 61 步程式、產生這些步驟讀入的分數與批次檔的程式、訓練所用模型的程式，以及它們引用的模組。比賽期間的分析、離線驗證、最終沒有採用的實驗，以及報告用的圖，不放在倉庫裡。模型權重、中間檔與偽標籤太大，也不放在倉庫裡，而是打包成程式碼包，放在 Releases 頁面（程式碼包仍保留上述全部程式）：
+本 repo 只放最終方法用到的程式與說明文件，方便直接在網頁上閱讀：包括重建最終提交檔的 61 步程式、產生這些步驟讀入的分數與批次檔的程式、訓練所用模型的程式，以及它們引用的模組。比賽期間的分析、離線驗證、最終沒有採用的實驗，以及報告用的圖，不放在 repo 裡。模型權重、中間檔與偽標籤太大，也不放在 repo 裡，而是打包成程式碼套件，放在 Releases 頁面（程式碼套件仍保留上述全部程式）：
 
 **https://github.com/Kailunkong0720/AICUP2026/releases/tag/v1.0**
 
 ## 比賽與成績
 
-本倉庫是 TEAM_10953 參加 **AI CUP 2026「結合少樣本學習、資料生成與多模態視覺語言模型（VLM）之太陽能板瑕疵檢測與根因分析比賽」** 的程式碼。比賽要求在 EO（可見光）與 IR（紅外線熱影像）影像上框出每一片太陽能面板，判定它是正常（solar_panel）、熱斑（hotspot）或裂紋（crack），並為異常面板寫出成因。
+本 repo 是 TEAM_10953 參加 **AI CUP 2026「結合少樣本學習、資料生成與多模態視覺語言模型（VLM）之太陽能板瑕疵檢測與根因分析比賽」** 的程式碼。比賽要求在 EO（可見光）與 IR（紅外線熱影像）影像上框出每一片太陽能面板，判定它是正常（solar_panel）、熱斑（hotspot）或裂紋（crack），並為異常面板寫出成因。
 
 | 項目 | 內容 |
 |---|---|
@@ -15,13 +15,13 @@
 | Public Leaderboard | 0.9289086，第 13 名（共 368 隊） |
 | 最終提交檔 | 2026 年 12 月 4 日上傳，SHA-256 為 `7D07A03A8C5A370CB7384832743B68F067CCC66625339D02E1290EBD7554A235` |
 
-## 一鍵重現：reproduce.ipynb
+## 用 reproduce.ipynb 重現
 
 [`reproduce.ipynb`](reproduce.ipynb) 會從頭重現本隊的最終提交檔，並確認它與本隊 12 月 4 日上傳的檔案逐位元相同（Public 0.9289086，Private 0.9128458）。
 
 **使用方式**
 
-1. 下載 `reproduce.ipynb`，放進一個新的空資料夾，路徑越短越好，例如 `D:\aicup\`。程式碼包內最長的檔名有 221 個字元，路徑太長時 Windows 無法解壓縮，筆記本會在第 1 步檢查並提示。
+1. 下載 `reproduce.ipynb`，放進一個新的空資料夾，路徑越短越好，例如 `D:\aicup\`。程式碼套件內最長的檔名有 221 個字元，路徑太長時 Windows 無法解壓縮，筆記本會在第 1 步檢查並提示。
 2. 準備主辦單位的測試影像（見下方「資料在哪裡」）。
 3. 用 VS Code（加裝 Jupyter 擴充套件）或 JupyterLab 開啟筆記本，把第一格的 `TEST_DIR` 改成測試影像所在的資料夾。
 4. 執行全部儲存格。
@@ -31,9 +31,9 @@
 | 步驟 | 內容 | 時間（參考） |
 |---|---|---|
 | 1 | 檢查作業系統、Python 3.13、路徑長度、磁碟空間與測試影像 | 數秒 |
-| 2 | 從 Releases 下載程式碼包的分割檔，逐一檢查 SHA-256 | 依網路速度，約 3 GB |
+| 2 | 從 Releases 下載程式碼套件的分割檔，逐一檢查 SHA-256 | 依網路速度，約 3 GB |
 | 3 | 合併分割檔、解壓縮 | 數分鐘 |
-| 4 | 把測試影像複製到程式碼包內 | 數秒 |
+| 4 | 把測試影像複製到程式碼套件內 | 數秒 |
 | 5 | 建立虛擬環境，安裝 `requirements.txt` | 約 8 分鐘 |
 | 6 | 執行 61 步重建腳本 `repro\rebuild_final.ps1` | 只用 CPU，原始電腦約 4 小時 |
 | 7 | 比對最終提交檔的 SHA-256，另存為筆記本旁的 `submission.json` | 數秒 |
@@ -47,19 +47,19 @@
 
 ## 資料在哪裡
 
-| 資料 | 來源 | 放在程式碼包內的位置 | 用途 |
+| 資料 | 來源 | 放在程式碼套件內的位置 | 用途 |
 |---|---|---|---|
-| 官方測試集（EO、IR 各 696 張） | AI CUP 2026 主辦單位提供；本倉庫不附，請向主辦單位取得 | `9_30_test_set\test\EO\image\`、`9_30_test_set\test\IR\image\`（使用筆記本時會自動複製） | 推論與重建最終提交檔，必要 |
+| 官方測試集（EO、IR 各 696 張） | AI CUP 2026 主辦單位提供；本 repo 不附，請向主辦單位取得 | `9_30_test_set\test\EO\image\`、`9_30_test_set\test\IR\image\`（使用筆記本時會自動複製） | 推論與重建最終提交檔，必要 |
 | 官方訓練集（EO、IR 各 1,046 張及標註） | 同上 | `9_16_train_set\train\EO\`、`9_16_train_set\train\IR\` | 重新訓練，選用 |
-| 官方訓練分組 `train_groups.csv` | 主辦單位補發；本倉庫不附 | `SolarDefectDataset_supplement\` | 重新訓練時的場地分組，選用 |
+| 官方訓練分組 `train_groups.csv` | 主辦單位補發；本 repo 不附 | `SolarDefectDataset_supplement\` | 重新訓練時的場地分組，選用 |
 | PV-HSD-2025 | https://huggingface.co/datasets/MisakaMikoto128/PV-HSD-2025 | `external_data\AICUP_ext\PV-HSD-2025\` | 重新訓練熱斑偵測器與面板分類器，選用 |
 | Roboflow：drone-solar-panel-detecton、drone-f1rzo | https://universe.roboflow.com/rio-oq2ip/drone-solar-panel-detecton 、https://universe.roboflow.com/drone-nchun/drone-f1rzo | `external_data\extradata\` | 重新訓練第一個熱點偵測器，選用 |
 | ThermoSolar-PV | https://www.kaggle.com/datasets/pkdarabi/solarpanel | `external_data\extradata\` | 重新訓練第二個熱點偵測器，選用 |
-| 模型權重、中間檔、偽標籤 | 本倉庫 Releases 的程式碼包 | 解壓縮後已在正確位置 | 重建與重新推論 |
+| 模型權重、中間檔、偽標籤 | 本 repo Releases 的程式碼套件 | 解壓縮後已在正確位置 | 重建與重新推論 |
 
-只重現最終提交檔時，只需要官方測試集，其餘都由程式碼包提供。外部資料集只用來訓練選片所用的輔助模型；重新訓練的步驟見下方第 6 節與 `UPSTREAM.md` 第 3 節。
+只重現最終提交檔時，只需要官方測試集，其餘都由程式碼套件提供。外部資料集只用來訓練選片所用的輔助模型；重新訓練的步驟見下方第 6 節與 `UPSTREAM.md` 第 3 節。
 
-## 手動下載完整的程式碼包
+## 手動下載完整的程式碼套件
 
 GitHub 上的單一檔案必須小於 2 GB，因此兩個壓縮檔各切成數份：
 
@@ -251,7 +251,7 @@ MuSc 在首次執行時會從 Hugging Face 下載 DINOv2 權重，其餘步驟�
 | `final_package_1202\cache\` | `-UseCached` 使用的參考輸出 |
 | `cache\` | ConvNeXt 的 ImageNet 權重 |
 | `author-kit_1012\` | 主辦單位提供的格式檢查程式 |
-| `report\` | 報告使用的圖表與驗證結果（只在 Releases 的程式碼包內） |
+| `report\` | 報告使用的圖表與驗證結果（只在 Releases 的程式碼套件內） |
 | `final_submission\` | 當時上傳的最終提交檔 |
 | `work\private_1201.md` | 12 月 1 日至 4 日各檔案的上傳成績 |
 
@@ -269,7 +269,7 @@ MuSc 在首次執行時會從 Hugging Face 下載 DINOv2 權重，其餘步驟�
 - 層級 A 的確定性步驟與最終提交檔可逐位元重現。
 - 層級 B 的 31 項輸出有 29 項逐位元相同；成對排序的分數略有不同，使 2 片偽彩色面板的判定不同（第 5 節）。比對時發現，分類器的批次組成也會影響結果：共識分類器改為逐張影像推論時，分數最大相差 0.0043，因此 `cons_score.py` 沿用原本每批 512 片的方式。
 - 層級 C 的 GPU 訓練不具決定性。共識分類器由 1 個種子改為 4 個種子平均時，31 片面板的判定不同，hotspot 的 TIoU 相差 0.016；DLLP-CNN 以相同程式與種子重新訓練後，最終檔有 38 片偽彩色面板的判定不同（共 16,377 片）。重新訓練全部模型時，差異可能達到或超過此幅度。
-- DLLP-CNN 在比賽期間只保存分數，`work\runs\dllp_retrain\` 的權重為賽後重新訓練所得。層級 A 使用比賽時的分數檔。
+- DLLP-CNN 在比賽期間只儲存分數，`work\runs\dllp_retrain\` 的權重為賽後重新訓練所得。層級 A 使用比賽時的分數檔。
 - 視覺語言模型、PV-HSD 面板分類器與 LoRA 的權重未附，原因見 `UPSTREAM.md` 第 4 節；分數檔均已附上。
 - 重建腳本第 5 步（`work\crack_fix.py`）將 test_552 的一個 crack 改為 solar_panel。此修改是檢視影像後決定的，不是通用規則，Public 分數不受影響，說明見報告「貳」之五。
 

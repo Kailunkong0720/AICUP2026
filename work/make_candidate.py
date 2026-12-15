@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""一鍵產生候選提交檔：彩色 hotspot 選擇 → 組提交檔 → 新多邊形（poly2）→ 1024 外框（geo）。
+"""一次產生候選提交檔：彩色 hotspot 選擇 → 組提交檔 → 新多邊形（poly2）→ 1024 外框（geo）。
 和主版本 submission_TC_ivlB_900_geo.json 只差彩色 hotspot 的判斷方式（灰階、文字、外框做法都相同）。
 用法：python make_candidate.py <名稱> fields=hot_cnx,vlm_avg,... w=3,1,... [n=900]
   -> ../submission_TC_<名稱>_geo.json（中間檔：preds_test_selTC_<名稱>.json、submission_TC_<名稱>(_poly2).json）

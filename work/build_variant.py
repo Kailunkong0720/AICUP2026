@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""一鍵產生候選檔（彩色選擇 + 灰階規則 + 組提交檔 + poly2 外框 + EO 面板 YOLO11l）。
+"""一次產生候選檔（彩色選擇 + 灰階規則 + 組提交檔 + poly2 外框 + EO 面板 YOLO11l）。
 
   python build_variant.py <名稱> [color=hot_cc,an_knn,vlm_avg,vlm8_avg,vlmI_avg3] [w=1.5,1.5,1,1,1] [n=900]
                                   [gray=g20r|policy] [gfield=hot_big8] [gn=122] [cap=1]

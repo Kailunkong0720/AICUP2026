@@ -109,7 +109,7 @@ def crop_panel(img_bgr, poly, pad=None, flip=False):
 
 MODELS = {
     "4b": os.path.join(ROOT, "models", "Qwen3-VL-4B-Instruct"),
-    "8b": os.path.join(ROOT, "models", "Qwen3-VL-8B-Instruct"),   # bf16 需 16.3 GB，放不進 16GB 顯卡 -> 4-bit
+    "8b": os.path.join(ROOT, "models", "Qwen3-VL-8B-Instruct"),   # bf16 需 16.3 GB，放不進 16GB 顯示卡 -> 4-bit
     "ivl": os.path.join(ROOT, "models", "InternVL3_5-8B-HF"),     # 不同家族（OpenGVLab），4-bit
     "ivl14": os.path.join(ROOT, "models", "InternVL3_5-14B-HF"),  # 4-bit 約 9 GB
     "glm": os.path.join(ROOT, "models", "GLM-4.6V-Flash"),        # 智譜 GLM-V 家族（AIMv2 視覺編碼器），4-bit
@@ -125,7 +125,7 @@ MODELS = {
     # 約 69 GB 記憶體放不下）；需要下棋專案的 GPU 訓練停掉，見 tools/run_ivl38.ps1
     "ivl38": __import__("ext_path").dev(r"D:\AICUP_models\InternVL3_5-38B-HF"),
 }
-# 大模型（放不進 16 GB）：固定放置 + 語言層數 / 每層 4-bit 大約幾 GB / 視覺與運算預留 GB / 不量化的模組
+# 大型模型（放不進 16 GB）：固定放置 + 語言層數 / 每層 4-bit 大約幾 GB / 視覺與運算預留 GB / 不量化的模組
 BIG = {
     "q38": dict(fixed={"model.visual": 0, "model.language_model.embed_tokens": "cpu", "model.language_model.norm": 0,
                        "model.language_model.rotary_emb": 0, "lm_head": "cpu"},
@@ -172,7 +172,7 @@ class VLMScorer:
             kw["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                 bnb_4bit_use_double_quant=True, llm_int8_enable_fp32_cpu_offload=True, llm_int8_skip_modules=b["skip"])
-            # 依剩餘顯存決定幾層放 GPU，其餘放 CPU（會變慢）
+            # 依剩餘顯示記憶體決定幾層放 GPU，其餘放 CPU（會變慢）
             free = torch.cuda.mem_get_info()[0] / 2 ** 30
             n_gpu = int(max(0, min(b["layers"], (free - b["reserve"]) / b["gb"])))
             kw["device_map"] = dict(b["fixed"])
@@ -181,9 +181,9 @@ class VLMScorer:
             print("%s：GPU 剩 %.1f GB → %d 層放 GPU、%d 層放 CPU" % (model, free, n_gpu, b["layers"] - n_gpu), flush=True)
         if model not in STREAM:
             self.model = AutoModelForImageTextToText.from_pretrained(path, **kw).eval()
-        # 只算最後一個 token 的 logits（大模型的輸出層在 CPU，整段 logits 很大）
+        # 只算最後一個 token 的 logits（大型模型的輸出層在 CPU，整段 logits 很大）
         self.fwd_kw = {"logits_to_keep": 1} if model in BIG else {}
-        # 大模型顯存很緊，批次小一點；搬運式載入每次 forward 都要搬權重 → 批次大一點攤掉
+        # 大型模型顯示記憶體很緊，批次小一點；搬運式載入每次 forward 都要搬權重 → 批次大一點攤掉
         self.bs = 8 if model in STREAM else 4 if model in BIG else 16
         # Gemma 的 processor 批次時要求每個樣本的圖片包成一層清單：[[img], [img], ...]
         self.nest_images = model == "g4"
@@ -214,7 +214,7 @@ class VLMScorer:
         return out
 
     def _score_batch(self, batch):
-        # 大模型顯存很緊：偶爾某一批（大面板 → 圖片 token 多）會 OOM（10/20 Gemma 第 1 輪就是這樣整輪白跑）
+        # 大型模型顯示記憶體很緊：偶爾某一批（大面板 → 圖片 token 多）會 OOM（10/20 Gemma 第 1 輪就是這樣整輪白跑）
         # → 清掉快取、把這批拆成兩半重試，單張還 OOM 才真的放棄
         try:
             inp = self.proc(text=[self.text] * len(batch), images=self.wrap(batch), return_tensors="pt",
@@ -280,7 +280,7 @@ TOPK_FIELDS = (("hot_cc", 1.5), ("an_knn", 1.5), ("vlm_avg", 1), ("vlm8_avg", 1)
 
 def topk_filter(d, todo, k):
     """只保留目前主版本 ensemble 排名前 k 的彩色面板（最後只選 900 個，排名太後面的不可能被選上）；
-    其餘面板分數設 0。大模型（Qwen3.8-27B）用這個省 5 倍時間。"""
+    其餘面板分數設 0。大型模型（Qwen3.8-27B）用這個省 5 倍時間。"""
     from mix_scores import pct_rank
     w = np.array([x[1] for x in TOPK_FIELDS], float)
     R = np.stack([pct_rank(np.array([d[a][j][f] for a, j in todo])) for f, _ in TOPK_FIELDS])

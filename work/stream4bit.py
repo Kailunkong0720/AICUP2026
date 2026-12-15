@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""11/18：放不進 16 GB 顯卡的大 VLM（InternVL3.5-38B = InternViT-6B + Qwen3-32B）的載入方式。
+"""11/18：放不進 16 GB 顯示卡的大 VLM（InternVL3.5-38B = InternViT-6B + Qwen3-32B）的載入方式。
 
 transformers 的 bnb 4-bit + CPU offload 會把放 CPU 的層存成 32-bit：38B 約要 69 GB 記憶體，這台（63 GB）放不下。
 這裡改成自己量化、全部 4-bit：
@@ -50,7 +50,7 @@ def _post(mod, args, out):
 
 
 def avail_gb():
-    """本程式還能用的顯存：min(裝置剩餘, 程式上限 − 已配置) + 快取裡沒用到的。"""
+    """本程式還能用的顯示記憶體：min(裝置剩餘, 程式上限 − 已配置) + 快取裡沒用到的。"""
     free = torch.cuda.mem_get_info()[0]
     try:
         cap = torch.cuda.get_per_process_memory_fraction() * torch.cuda.mem_get_info()[1] - torch.cuda.memory_reserved()
@@ -61,7 +61,7 @@ def avail_gb():
 
 
 def load(path, reserve_gb=4.0, log=print):
-    """reserve_gb：留給運算（視覺塔 + 語言層的中間結果）的顯存。11/18 第一次用 2.5 GB、批次 16 → 顯存滿了、
+    """reserve_gb：留給運算（視覺塔 + 語言層的中間結果）的顯示記憶體。11/18 第一次用 2.5 GB、批次 16 → 顯示記憶體滿了、
     Windows 把約 3 GB 溢到系統記憶體（共用 GPU 記憶體），600 片跑了 20 分鐘還沒完 → 改 4 GB + 批次 8，
     並用 set_per_process_memory_fraction 禁止溢出（超過就 OOM，由 VLMScorer 拆半重試）。"""
     from accelerate import init_empty_weights

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""照常執行一支程式，同時記錄它讀寫了哪些檔案（11/5）。用來抓「只有這台電腦才有」的隱藏依賴：
+"""照常執行一支程式，同時記錄它讀寫了哪些檔案（11/5）。用來抓「只有這台電腦才有」的隱藏的相依檔案：
 任何在打包資料夾、Python 環境、系統暫存以外被成功開啟的檔案，都會寫到 AUDIT_OUT（預設 work/audit_open.txt），之後由 verify_package.ps1 彙總。
 用法：python ../repro/run_audited.py fg_build.py --eo 0.5 ...
 """
